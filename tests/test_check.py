@@ -1,6 +1,7 @@
 import importlib.util
 import json
 import shutil
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,7 +21,15 @@ def write(root, rel, text):
     path.write_text(text, encoding="utf-8")
 
 
+def png(size):
+    return (b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR"
+            + struct.pack(">II", size, size) + b"\x08\x02\x00\x00\x00")
+
+
 def good_tree(root):
+    write(root, "LICENSE", "MIT License\n")
+    (root / "assets").mkdir()
+    (root / "assets" / "icon.png").write_bytes(png(1024))
     write(root, ".claude-plugin/plugin.json", json.dumps({
         "name": "landware", "version": "0.1.0", "description": check.DESC,
         "author": {"name": "Landware"}, "homepage": check.HOME}))
@@ -55,6 +64,17 @@ class CheckTest(unittest.TestCase):
 
     def add_skill(self, text=SKILL, name="demo"):
         write(self.root, f"skills/{name}/SKILL.md", text)
+
+    def test_license_and_icon(self):
+        icon = self.root / "assets" / "icon.png"
+        for bad in (b"not a png at all, not a png at all", png(256)):
+            icon.write_bytes(bad)
+            self.assertFails("assets/icon.png")
+        icon.write_bytes(png(512))
+        (self.root / "LICENSE").write_text("Apache License\n")
+        self.assertFails("LICENSE")
+        (self.root / "LICENSE").write_text("MIT License\n")
+        self.assertEqual(self.problems(), [])
 
     def test_zero_skills_passes(self):
         self.assertEqual(self.problems(), [])
