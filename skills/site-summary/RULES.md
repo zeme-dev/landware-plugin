@@ -8,4 +8,4 @@
 6. Use the parcel and point from `landware_site_context` for every later call on the same site.
 7. `Not in your plan` from a tool is reported as that, once, and the skill carries on with the rest.
 8. Landware reports what councils and agencies publish. It is not a survey, a LIM or engineering advice; say so in one closing line: `Desktop information from published council and agency data. Not a survey, LIM or engineering design.`
-9. A tool that errors or is refused gets Status `not checked`, and a line under Not checked with the tool's own message.
+9. A tool call that fails or is refused gets Status `not checked`, and a line under Not checked with the tool's own message. A result with `status: error` that still carries a finished answer (for example `no_flood_mapped` or `no_features`) is reported by rule 2, never as clear.
