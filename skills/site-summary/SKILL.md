@@ -44,12 +44,15 @@ Each Finding is the tool's own rows and wording, shortened only by leaving rows 
 | Row | Take from |
 |---|---|
 | Parcel | `site.parcel`: `legal_description`, `appellation`, `parcel_id`, `area_m2` with `area_basis`, `parcel_status`, `titles` |
+| Parcel note | `site.parcel.note`, when present, quoted unchanged |
 | Title | `title.records`: each `kind`, `label` and `attributes`. On `title_check_incomplete`, `title.sources` and their `status` |
 | Zone | `assessment.zoning`: `at_point`, `adjoining`, `items`. Where `plan` is `proposed`, also `operative`; otherwise `proposed` |
 | Overlays | `assessment.designations.items`, `assessment.overlays.items`, `assessment.pc120`, `assessment.ecology_significant_areas.items`, `assessment.ecology_wetlands.items`, `assessment.ecology_waterbodies.items`, `assessment.ecology_trees.items`, `assessment.ecology_landscape.items`, `assessment.water_protection.items`, `assessment.protected_land.items` where present |
 | Flood | Every row of `readout.rows` and `lot.rows`: `label`, `value`, `sub`. Each flood layer with its event, depth or level and datum, and the lot-wide share (`Lot in flood extent`) |
 | Hazards | `assessment.present`: `name`, `detail` |
 | Ground level | `elevation.elevation_m` with `elevation.datum`, and `elevation.source` |
+
+Planning `message`, when present, is quoted unchanged on a line under the Planning rows (Zone, Overlays).
 
 Status column: the result's `status` word, plus `partial` where `partial` is `true`. Never soften it.
 
@@ -74,6 +77,7 @@ Output, in these headings exactly:
 | Topic | Finding | Status | Source |
 |---|---|---|---|
 | Parcel | {finding} | {status} | {source} |
+| Parcel note | {finding} | {status} | {source} |
 | Title | {finding} | {status} | {source} |
 | Zone | {finding} | {status} | {source} |
 | Overlays | {finding} | {status} | {source} |
