@@ -111,7 +111,7 @@ Show the Flood readout row only when the readout has a `Ground level` row. A nul
 |---|---|
 | `landware_flood_assess` | `layers_checked` and `lot.layers_checked` rows whose `status` is `failed` or `unqueried`, with `reason`; `assessment.failures`, `assessment.unqueried`; `lot.status` when not `ok`; `message` |
 | `landware_hazards_assess` | `assessment.unavailable`, `failed`, `degraded` for the four categories; their `layers_checked` rows whose `status` is `failed`, `incomplete` or `not_published` |
-| `landware_flood_assess` readout | a `readout.rows` row whose `value` is `Not published`, `Couldn't check` or `No flood data` (`flood_readout.py:12-14`): not answered. `Not mapped` (`flood_readout.py:15`, `:170`) means layers were queried and nothing was found: never list it. |
+| `landware_flood_assess` readout | a `readout.rows` row whose `value` is `Not published`, `Couldn't check` or `No flood data`: not answered. `Not mapped` means layers were queried and nothing was found: never list it. |
 | `landware_elevation_sample`, `landware_map`, `landware_profile`, `landware_rainfall_ddf` | `message`, if `error` |
 
 Write `Nothing` when the list is empty.
