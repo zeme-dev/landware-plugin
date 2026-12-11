@@ -81,7 +81,7 @@ The `Ground level` row goes under Ground, not here. `Freeboard` rows (`value`: `
 
 Where `lot.status` is `unavailable` there are no rows: write that status and `message`.
 
-**Other flood and coastal hazards.** From `landware_hazards_assess`, only the categories in `FLOOD_COASTAL_CATEGORIES` (`site_assess.py`): Overland flow path (`overland_flow`), Coastal inundation (`coastal_inundation`), Coastal erosion (`coastal_erosion`), Tsunami (`tsunami`). Leave out every other category.
+**Other flood and coastal hazards.** From `landware_hazards_assess`, only these categories: Overland flow path (`overland_flow`), Coastal inundation (`coastal_inundation`), Coastal erosion (`coastal_erosion`), Tsunami (`tsunami`). Leave out every other category.
 
 | Column | From `assessment.layers_checked` rows whose `category` is one of those keys |
 |---|---|
