@@ -38,7 +38,7 @@ Call these together where the client allows. Leave `map` at its default.
 
 ### 3. Draw the map
 
-Call `landware_map` once with `topic` `flood`, and `lon`, `lat`. The image comes back attached to the result. Never invent an image URL.
+Call `landware_map` once with `topic` `flood`, and `lon`, `lat`. The image comes back attached to the result. Never invent an image.
 
 ### 4. Only when asked
 
@@ -47,7 +47,7 @@ Call `landware_map` once with `topic` `flood`, and `lon`, `lat`. The image comes
 | A line, or a ground profile | `landware_profile` | `line`: at least two `[lon, lat]` points, the user's own |
 | Design rainfall | `landware_rainfall_ddf` | `lat`, `lon`; `duration_h` with `ari`, or `delta_t`, only as the user gives them |
 
-`landware_rainfall_ddf` returns HIRDS v4 design rainfall: "Always an ESTIMATE from the 2 km grids, not the official DataHub CSV". Say so once. Never choose a line, duration or ARI.
+`landware_rainfall_ddf` returns HIRDS v4 design rainfall: an estimate from the 2 km grids, not the official HIRDS tables. Say so once. Never choose a line, duration or ARI.
 
 ### 5. Write the readout
 
@@ -81,7 +81,7 @@ The `Ground level` row goes under Ground, not here. `Freeboard` rows (`value`: `
 
 Where `lot.status` is `unavailable` there are no rows: write that status and `message`.
 
-**Other flood and coastal hazards.** From `landware_hazards_assess`, only the categories in `FLOOD_COASTAL_CATEGORIES` (`site_assess.py`): Overland flow path (`overland_flow`), Coastal inundation (`coastal_inundation`), Coastal erosion (`coastal_erosion`), Tsunami (`tsunami`). Leave out every other category.
+**Other flood and coastal hazards.** From `landware_hazards_assess`, only these categories: Overland flow path (`overland_flow`), Coastal inundation (`coastal_inundation`), Coastal erosion (`coastal_erosion`), Tsunami (`tsunami`). Leave out every other category.
 
 | Column | From `assessment.layers_checked` rows whose `category` is one of those keys |
 |---|---|

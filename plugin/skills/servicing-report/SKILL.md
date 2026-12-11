@@ -48,11 +48,11 @@ For each `category` not in `site.categories`: the section says `Not published by
 
 ### 3. Draw the map
 
-Call `landware_map` once with `topic` `services`, and `lon`, `lat` from `site.centroid_wgs84`. The image comes back attached to the result. Never invent an image URL.
+Call `landware_map` once with `topic` `services`, and `lon`, `lat` from `site.centroid_wgs84`. The image comes back attached to the result. Never invent an image.
 
 ### 4. Rainfall
 
-Only when the user asks for design rainfall: call `landware_rainfall_ddf` with `lat`, `lon`. Quote its depths and intensities unchanged and say it is a HIRDS estimate from the 2 km grids, not the official DataHub CSV, with the error band and flags it returns.
+Only when the user asks for design rainfall: call `landware_rainfall_ddf` with `lat`, `lon`. Quote its depths and intensities unchanged and say it is a HIRDS estimate from the 2 km grids, not the official HIRDS tables, with the error band and flags it returns.
 
 ### 5. Write the output
 
