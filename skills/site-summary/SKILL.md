@@ -1,6 +1,6 @@
 ---
 name: site-summary
-description: One-page summary of a New Zealand property from Landware: parcel, title, zone and overlays, flood, hazards, ground level and a site map. Use when asked for a site summary, site check, property overview, due diligence or what is on a site, for an NZ address.
+description: "One-page summary of a New Zealand property from Landware: parcel, title, zone and overlays, flood, hazards, ground level and a site map. Use when asked for a site summary, site check, property overview, due diligence or what is on a site, for an NZ address."
 ---
 
 Read RULES.md in this folder first. Its rules override anything below.
@@ -101,4 +101,4 @@ Only when the user asks for the full PDF. Call `landware_report` with `address` 
 | `facts` | Default |
 | `due-diligence` | |
 
-If the tool returns a `job_id` without the PDF, call it again with `job_id` to collect it. If a kind is refused with `Not in your plan`, say so once.
+If the tool returns a `job_id` without the PDF, call it again with `job_id` to collect it. If a kind is refused, say the tool's message once and carry on.
