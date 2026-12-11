@@ -35,7 +35,7 @@ Call these together where the client allows. Leave `map` at its default.
 
 ### 3. Draw the map
 
-Call `landware_map` once with `topic` `site`, and `lon`, `lat`. The image comes back attached to the result. Never invent an image URL.
+Call `landware_map` once with `topic` `site`, and `lon`, `lat`. The image comes back attached to the result. Never invent an image.
 
 ### 4. Write the summary
 
