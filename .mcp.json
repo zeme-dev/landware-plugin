@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "landware": {
+      "type": "http",
+      "url": "https://www.landware.co.nz/mcp"
+    }
+  }
+}

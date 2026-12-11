@@ -1,0 +1,12 @@
+{
+  "name": "landware",
+  "owner": {
+    "name": "Landware"
+  },
+  "plugins": [
+    {
+      "name": "landware",
+      "source": "./"
+    }
+  ]
+}

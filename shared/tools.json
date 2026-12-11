@@ -1,0 +1,615 @@
+{
+ "landware_commit": "9b2264b1e",
+ "tools": [
+  {
+   "name": "landware_whoami",
+   "purpose": "Return the signed-in Landware account and the scopes it grants.",
+   "inputs": []
+  },
+  {
+   "name": "landware_parcel_lookup",
+   "purpose": "Resolve an NZ address, LINZ address_id or WGS84 lon/lat to its cadastral parcel and covering authorities. Supply exactly one identifier form.",
+   "inputs": [
+    {
+     "name": "address",
+     "type": "string",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "address_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": false,
+     "default": null
+    }
+   ]
+  },
+  {
+   "name": "landware_site_context",
+   "purpose": "Resolve an address, address id or lon/lat to its parcel, centroid and the data categories published for it. Start here. Supply exactly one identifier form.",
+   "inputs": [
+    {
+     "name": "address",
+     "type": "string",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "address_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": false,
+     "default": null
+    }
+   ]
+  },
+  {
+   "name": "landware_flood_assess",
+   "purpose": "Flood layers the covering council publishes at a site, plus bare-earth ground level. Supply exactly one identifier form.",
+   "inputs": [
+    {
+     "name": "address",
+     "type": "string",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "address_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "map",
+     "type": "boolean",
+     "required": false,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "landware_hazards_assess",
+   "purpose": "Geological and flood/coastal hazard presence at a WGS84 lon/lat.",
+   "inputs": [
+    {
+     "name": "lon",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "map",
+     "type": "boolean",
+     "required": false,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "landware_planning_assess",
+   "purpose": "District-plan zones, designations and overlays at a WGS84 lon/lat.",
+   "inputs": [
+    {
+     "name": "lon",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "map",
+     "type": "boolean",
+     "required": false,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "landware_title",
+   "purpose": "Title and survey facts for an NZ parcel from LINZ. No owner names. Supply exactly one identifier form.",
+   "inputs": [
+    {
+     "name": "parcel_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "address",
+     "type": "string",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "address_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": false,
+     "default": null
+    }
+   ]
+  },
+  {
+   "name": "landware_layers",
+   "purpose": "Layers the named council publishes, with legend, note, status and source.",
+   "inputs": [
+    {
+     "name": "council",
+     "type": "string",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "landware_source_data",
+   "purpose": "One council data category as GeoJSON for a bounding box (at most 5 km per side).",
+   "inputs": [
+    {
+     "name": "short_code",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "layer",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "bbox",
+     "type": "string",
+     "required": true
+    },
+    {
+     "name": "srid",
+     "type": "integer",
+     "required": false,
+     "default": 2193,
+     "values": [
+      2193,
+      4326
+     ]
+    },
+    {
+     "name": "max_features",
+     "type": "integer",
+     "required": false,
+     "default": 200
+    },
+    {
+     "name": "timeout_s",
+     "type": "number",
+     "required": false,
+     "default": 20.0
+    },
+    {
+     "name": "fields",
+     "type": "string",
+     "required": false,
+     "default": "full",
+     "values": [
+      "engineering",
+      "full"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "landware_council_capability",
+   "purpose": "Which Landware tools the named council's published data can drive.",
+   "inputs": [
+    {
+     "name": "council",
+     "type": "string",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "landware_elevation_sample",
+   "purpose": "Bare-earth LiDAR ground level at one WGS84 point, in metres above NZVD2016.",
+   "inputs": [
+    {
+     "name": "lon",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "include_slope",
+     "type": "boolean",
+     "required": false,
+     "default": false
+    }
+   ]
+  },
+  {
+   "name": "landware_profile",
+   "purpose": "Ground profile along a WGS84 line: LiDAR ground level (m, NZVD2016) at about 20 stations.",
+   "inputs": [
+    {
+     "name": "line",
+     "type": "array",
+     "required": true
+    }
+   ]
+  },
+  {
+   "name": "landware_rainfall_ddf",
+   "purpose": "HIRDS v4 design rainfall depth and intensity at a WGS84 point. An estimate.",
+   "inputs": [
+    {
+     "name": "lat",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "delta_t",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "duration_h",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "ari",
+     "type": "number",
+     "required": false,
+     "default": null
+    }
+   ]
+  },
+  {
+   "name": "landware_rainfall_storm",
+   "purpose": "Auckland TP108 design storm at a WGS84 point.",
+   "inputs": [
+    {
+     "name": "lat",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "ari",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "climate",
+     "type": "string",
+     "required": false,
+     "default": "existing"
+    },
+    {
+     "name": "source",
+     "type": "string",
+     "required": false,
+     "default": "tp108_2026"
+    },
+    {
+     "name": "step_min",
+     "type": "integer",
+     "required": false,
+     "default": null
+    }
+   ]
+  },
+  {
+   "name": "landware_map",
+   "purpose": "Draw a PNG map of one topic for an NZ address, address id or lon/lat. Supply exactly one identifier form.",
+   "inputs": [
+    {
+     "name": "address",
+     "type": "string",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "topic",
+     "type": "string",
+     "required": false,
+     "default": "site",
+     "values": [
+      "site",
+      "flood",
+      "planning",
+      "hazards",
+      "water",
+      "wastewater",
+      "stormwater",
+      "services",
+      "transport",
+      "ecology"
+     ]
+    },
+    {
+     "name": "categories",
+     "type": "array",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "address_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": false,
+     "default": null
+    }
+   ]
+  },
+  {
+   "name": "landware_site_map",
+   "purpose": "Resolve a site to parcel facts and an interactive aerial map. Supply exactly one identifier form.",
+   "inputs": [
+    {
+     "name": "address",
+     "type": "string",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "address_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": false,
+     "default": null
+    }
+   ]
+  },
+  {
+   "name": "landware_report",
+   "purpose": "Site report PDF for an NZ address. Returns the PDF, or a job id to collect later.",
+   "inputs": [
+    {
+     "name": "address",
+     "type": "string",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "parcel_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "report_kind",
+     "type": "string",
+     "required": false,
+     "default": "facts",
+     "values": [
+      "facts",
+      "due-diligence"
+     ]
+    },
+    {
+     "name": "job_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    }
+   ]
+  },
+  {
+   "name": "landware_export",
+   "purpose": "CAD and print export for an NZ site: DXF (zip), PDF plan or survey marks CSV.",
+   "inputs": [
+    {
+     "name": "address",
+     "type": "string",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "address_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "format",
+     "type": "string",
+     "required": false,
+     "default": "dxf",
+     "values": [
+      "dxf",
+      "pdf",
+      "marks_csv"
+     ]
+    },
+    {
+     "name": "layers",
+     "type": "array",
+     "required": false,
+     "default": null
+    },
+    {
+     "name": "paper",
+     "type": "string",
+     "required": false,
+     "default": "A3",
+     "values": [
+      "A4",
+      "A3",
+      "A2",
+      "A1",
+      "A0"
+     ]
+    },
+    {
+     "name": "orientation",
+     "type": "string",
+     "required": false,
+     "default": "landscape",
+     "values": [
+      "portrait",
+      "landscape"
+     ]
+    },
+    {
+     "name": "scale",
+     "type": "number",
+     "required": false,
+     "default": 500.0
+    },
+    {
+     "name": "terrain_mode",
+     "type": "string",
+     "required": false,
+     "default": "off",
+     "values": [
+      "off",
+      "contours",
+      "tin",
+      "both"
+     ]
+    },
+    {
+     "name": "aerial",
+     "type": "boolean",
+     "required": false,
+     "default": true
+    },
+    {
+     "name": "labels",
+     "type": "boolean",
+     "required": false,
+     "default": true
+    },
+    {
+     "name": "site_labels",
+     "type": "boolean",
+     "required": false,
+     "default": true
+    },
+    {
+     "name": "kinds",
+     "type": "array",
+     "required": false,
+     "default": null,
+     "values": [
+      "geodetic_marks",
+      "boundary_marks",
+      "non_boundary_marks",
+      "vertical_marks"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "landware_projects",
+   "purpose": "Your saved Landware projects: list them, or get one by id.",
+   "inputs": [
+    {
+     "name": "project_id",
+     "type": "integer",
+     "required": false,
+     "default": null
+    }
+   ]
+  }
+ ]
+}
