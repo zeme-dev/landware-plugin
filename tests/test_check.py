@@ -76,6 +76,13 @@ class CheckTest(unittest.TestCase):
         write(self.root, ".claude-plugin/plugin.json", "{")
         self.assertFails("plugin.json")
 
+    def test_non_object_manifest_fails(self):
+        for rel in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".mcp.json",
+                    "shared/tools.json"):
+            self.setUp()
+            write(self.root, rel, "null")
+            self.assertFails(f"{Path(rel).name}: must be a JSON object")
+
     def test_marketplace_fields(self):
         self.edit_json(".claude-plugin/marketplace.json", lambda d: d.update(name="x"))
         self.assertFails("marketplace.json: name")
