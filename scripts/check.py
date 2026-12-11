@@ -39,7 +39,7 @@ def get(obj, *keys):
 
 
 def check_manifests(root, problems):
-    plugin = load(root / ".claude-plugin" / "plugin.json", problems)
+    plugin = load(root / "plugin" / ".claude-plugin" / "plugin.json", problems)
     if plugin is not None:
         for label, got, want in (
             ("name", get(plugin, "name"), "landware"),
@@ -62,11 +62,11 @@ def check_manifests(root, problems):
             isinstance(plugins, list)
             and len(plugins) == 1
             and get(plugins[0], "name") == "landware"
-            and get(plugins[0], "source") == "./"
+            and get(plugins[0], "source") == "./plugin"
         )
         if not ok:
-            problems.append("marketplace.json: plugins must be one 'landware' with source './'")
-    mcp = load(root / ".mcp.json", problems)
+            problems.append("marketplace.json: plugins must be one 'landware' with source './plugin'")
+    mcp = load(root / "plugin" / ".mcp.json", problems)
     if mcp is not None:
         server = get(mcp, "mcpServers", "landware")
         if get(server, "url") != MCP_URL:
@@ -76,16 +76,16 @@ def check_manifests(root, problems):
 
 
 def check_assets(root, problems):
-    lic = root / "LICENSE"
+    lic = root / "plugin" / "LICENSE"
     if not lic.is_file() or "MIT License" not in lic.read_text(encoding="utf-8", errors="replace"):
         problems.append("LICENSE: missing or not the MIT License")
     head = b""
-    icon = root / "assets" / "icon.png"
+    icon = root / "plugin" / ".claude-plugin" / "icon.png"
     if icon.is_file():
         head = icon.read_bytes()[:24]
     wide, high = struct.unpack(">II", head[16:24]) if len(head) == 24 else (0, 0)
     if head[:8] != b"\x89PNG\r\n\x1a\n" or min(wide, high) < MIN_ICON or wide != high:
-        problems.append(f"assets/icon.png: must be a square PNG of at least {MIN_ICON} px")
+        problems.append(f"plugin/.claude-plugin/icon.png: must be a square PNG of at least {MIN_ICON} px")
 
 
 def frontmatter(text):
@@ -113,13 +113,13 @@ def unquote(value):
 
 
 def check_skills(root, names, problems):
-    skills = root / "skills"
+    skills = root / "plugin" / "skills"
     if not skills.is_dir():
         return
     rules = root / "shared" / "RULES.md"
     shared = rules.read_bytes() if rules.is_file() else None
     for folder in sorted(p for p in skills.iterdir() if p.is_dir()):
-        tag = f"skills/{folder.name}"
+        tag = f"plugin/skills/{folder.name}"
         md = folder / "SKILL.md"
         if not md.is_file():
             problems.append(f"{tag}: SKILL.md missing")
@@ -153,10 +153,14 @@ def check_banned(root, problems):
         rel = path.relative_to(root)
         if SKIP_ANYWHERE & set(rel.parts) or rel.parts[0] in SKIP_TOP:
             continue
+        if rel.parts[0] == "plugin" and rel.suffix == ".py":
+            problems.append(f"{rel}: plugin must hold no Python")
         try:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
+        if rel.parts[0] == "plugin" and (text.startswith("#!") or "assets/icon.png" in text):
+            problems.append(f"{rel}: plugin must hold no script or assets path")
         for word in BANNED:
             if word in text:
                 problems.append(f"{rel}: contains {word!r}")
