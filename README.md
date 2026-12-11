@@ -5,7 +5,7 @@ New Zealand property, council and GIS data in Claude, with skills that write sit
 ## Install
 
 ```bash
-claude plugin marketplace add kyledirse-dev/landware-plugin
+claude plugin marketplace add zeme-dev/landware-plugin
 claude plugin install landware@landware
 ```
 

@@ -16,7 +16,6 @@ BANNED = ("Envelope", "kyledirse")
 SKIP_ANYWHERE = {".git", "__pycache__", "review-artifacts"}
 SKIP_TOP = {"scripts", "tests"}
 MAX_DESC, MAX_LINES = 1536, 500
-OWNER_OK = {"README.md", ".claude-plugin/plugin.json"}
 MIN_ICON = 512
 BLOCK = {">", ">-", "|", "|-"}
 
@@ -159,8 +158,7 @@ def check_banned(root, problems):
         except UnicodeDecodeError:
             continue
         for word in BANNED:
-            # README and plugin.json name the repo owner (install command, repository).
-            if word in text and not (word == "kyledirse" and rel.as_posix() in OWNER_OK):
+            if word in text:
                 problems.append(f"{rel}: contains {word!r}")
         if EMAIL.search(text):
             problems.append(f"{rel}: contains an email address")

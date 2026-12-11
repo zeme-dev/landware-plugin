@@ -160,10 +160,8 @@ class CheckTest(unittest.TestCase):
             write(self.root, "shared/notes.md", f"see {text}\n")
             self.assertFails("shared/notes.md")
 
-    def test_readme_may_name_the_repo_owner_only(self):
+    def test_readme_gets_no_exception(self):
         write(self.root, "README.md", "claude plugin marketplace add kyledirse-dev/x\n")
-        self.assertEqual(self.problems(), [])
-        write(self.root, "README.md", "Envelope\n")
         self.assertFails("README.md")
 
     def test_repo_itself_passes(self):

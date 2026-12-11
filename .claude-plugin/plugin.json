@@ -6,7 +6,7 @@
     "name": "Landware"
   },
   "homepage": "https://www.landware.co.nz",
-  "repository": "https://github.com/kyledirse-dev/landware-plugin",
+  "repository": "https://github.com/zeme-dev/landware-plugin",
   "license": "MIT",
   "keywords": ["new-zealand", "gis", "property", "flood", "planning"],
   "icon": "./assets/icon.png",
