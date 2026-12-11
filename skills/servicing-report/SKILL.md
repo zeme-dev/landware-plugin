@@ -56,7 +56,7 @@ Only when the user asks for design rainfall: call `landware_rainfall_ddf` with `
 
 ### 5. Write the output
 
-Each service section opens with one line: `{n} features within 100 m of the lot · {council} · {retrieved date}`.
+Each service section opens with one line: `{n} features in the lot's bounding box plus 100 m · {council} · {retrieved date}`.
 
 | Part | Content |
 |---|---|
@@ -78,6 +78,7 @@ Columns. A value the feature does not carry is `not published`. Never fill, conv
 | Depth | `_lw_depth_us`, `_lw_depth_ds` or `_lw_depth`, m below ground |
 | Status | `_lw_lifecycle` and `_lw_owner_name` when present |
 
+- A source marker of `pub` or `published` is the council's value. Any other marker means Landware derived it: write `derived` beside the value.
 - Do not report `_lw_grade`.
 - Levels carry no datum. Take it from `legend.vertical_datum`, or `legend.sub_layer_vertical_datums` for the sub-layer in `_landware.sub_layer_id`. Neither present: write `datum not returned`.
 - `engineering` drops raw council fields. Never read a size or material from anywhere else.
