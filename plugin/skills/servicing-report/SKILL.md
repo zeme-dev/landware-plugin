@@ -17,7 +17,7 @@ Call `landware_site_context` with `address`.
 |---|---|
 | `error` is `address_not_found` | Say the address was not found. Offer each of `matches`, if any. Stop. |
 | any other `error` | Say its `message`. Stop. |
-| no `error` | Keep `site.address`, `site.parcel` (`parcel_id`, `bbox_nztm`), `site.centroid_nztm`, `site.ta.name` and `site.categories` (each `category`, `sources`, `primary_source`). |
+| no `error` | Keep `site.address`, `site.parcel` (`parcel_id`, `bbox_nztm`), `site.centroid_nztm`, the `name` in `site.ta` and `site.categories` (each `category`, `sources`, `primary_source`). |
 
 ### 2. Pull each service
 
@@ -29,7 +29,7 @@ Services, in this order, with the `category` each is published under:
 | Wastewater | `wastewater` |
 | Stormwater | `stormwater` |
 
-For each `category` not in `site.categories`: the section says `Not published by {council}` (`site.ta.name`) and the service goes under Not checked. For each listed, call `landware_source_data`:
+For each `category` not in `site.categories`: the section says `Not published by {council}` (the `name` in `site.ta`) and the service goes under Not checked. For each listed, call `landware_source_data`:
 
 | Input | Value |
 |---|---|
