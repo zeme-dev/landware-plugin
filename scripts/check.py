@@ -2,6 +2,7 @@
 """Check the Landware plugin tree. One line per problem; exit 1 if any."""
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -15,6 +16,8 @@ BANNED = ("Envelope", "kyledirse")
 SKIP_ANYWHERE = {".git", "__pycache__", "review-artifacts"}
 SKIP_TOP = {"scripts", "tests"}
 MAX_DESC, MAX_LINES = 1536, 500
+OWNER_OK = {"README.md", ".claude-plugin/plugin.json"}
+MIN_ICON = 512
 BLOCK = {">", ">-", "|", "|-"}
 
 
@@ -71,6 +74,19 @@ def check_manifests(root, problems):
             problems.append(f".mcp.json: landware url must be exactly {MCP_URL}")
         if get(server, "type") != "http":
             problems.append(".mcp.json: landware type must be 'http'")
+
+
+def check_assets(root, problems):
+    lic = root / "LICENSE"
+    if not lic.is_file() or "MIT License" not in lic.read_text(encoding="utf-8", errors="replace"):
+        problems.append("LICENSE: missing or not the MIT License")
+    head = b""
+    icon = root / "assets" / "icon.png"
+    if icon.is_file():
+        head = icon.read_bytes()[:24]
+    wide, high = struct.unpack(">II", head[16:24]) if len(head) == 24 else (0, 0)
+    if head[:8] != b"\x89PNG\r\n\x1a\n" or min(wide, high) < MIN_ICON or wide != high:
+        problems.append(f"assets/icon.png: must be a square PNG of at least {MIN_ICON} px")
 
 
 def frontmatter(text):
@@ -143,8 +159,8 @@ def check_banned(root, problems):
         except UnicodeDecodeError:
             continue
         for word in BANNED:
-            # README carries the install command, which names the repo owner.
-            if word in text and not (word == "kyledirse" and str(rel) == "README.md"):
+            # README and plugin.json name the repo owner (install command, repository).
+            if word in text and not (word == "kyledirse" and rel.as_posix() in OWNER_OK):
                 problems.append(f"{rel}: contains {word!r}")
         if EMAIL.search(text):
             problems.append(f"{rel}: contains an email address")
@@ -154,6 +170,7 @@ def run(root):
     root = Path(root)
     problems = []
     check_manifests(root, problems)
+    check_assets(root, problems)
     tools = load(root / "shared" / "tools.json", problems)
     names = {t.get("name") for t in get(tools, "tools") or [] if isinstance(t, dict)}
     check_skills(root, names, problems)

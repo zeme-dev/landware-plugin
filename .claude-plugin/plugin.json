@@ -1,9 +1,13 @@
 {
   "name": "landware",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "New Zealand property, council and GIS data, with skills that write site assessments.",
   "author": {
     "name": "Landware"
   },
-  "homepage": "https://www.landware.co.nz"
+  "homepage": "https://www.landware.co.nz",
+  "repository": "https://github.com/kyledirse-dev/landware-plugin",
+  "license": "MIT",
+  "keywords": ["new-zealand", "gis", "property", "flood", "planning"],
+  "icon": "./assets/icon.png"
 }
