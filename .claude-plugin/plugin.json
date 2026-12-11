@@ -1,0 +1,9 @@
+{
+  "name": "landware",
+  "version": "0.1.0",
+  "description": "New Zealand property, council and GIS data, with skills that write site assessments.",
+  "author": {
+    "name": "Landware"
+  },
+  "homepage": "https://www.landware.co.nz"
+}
