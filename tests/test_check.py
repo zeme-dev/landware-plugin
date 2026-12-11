@@ -27,16 +27,16 @@ def png(size):
 
 
 def good_tree(root):
-    write(root, "LICENSE", "MIT License\n")
-    (root / "assets").mkdir()
-    (root / "assets" / "icon.png").write_bytes(png(1024))
-    write(root, ".claude-plugin/plugin.json", json.dumps({
+    write(root, "plugin/LICENSE", "MIT License\n")
+    (root / "plugin" / ".claude-plugin").mkdir(parents=True)
+    (root / "plugin" / ".claude-plugin" / "icon.png").write_bytes(png(1024))
+    write(root, "plugin/.claude-plugin/plugin.json", json.dumps({
         "name": "landware", "version": "0.1.0", "description": check.DESC,
         "author": {"name": "Landware"}, "homepage": check.HOME}))
     write(root, ".claude-plugin/marketplace.json", json.dumps({
         "name": "landware", "owner": {"name": "Landware"},
-        "plugins": [{"name": "landware", "source": "./"}]}))
-    write(root, ".mcp.json", json.dumps({
+        "plugins": [{"name": "landware", "source": "./plugin"}]}))
+    write(root, "plugin/.mcp.json", json.dumps({
         "mcpServers": {"landware": {"type": "http", "url": check.MCP_URL}}}))
     write(root, "shared/tools.json", json.dumps({"tools": [{"name": "landware_site_context"}]}))
     write(root, "shared/RULES.md", RULES)
@@ -63,17 +63,17 @@ class CheckTest(unittest.TestCase):
         path.write_text(json.dumps(data))
 
     def add_skill(self, text=SKILL, name="demo"):
-        write(self.root, f"skills/{name}/SKILL.md", text)
+        write(self.root, f"plugin/skills/{name}/SKILL.md", text)
 
     def test_license_and_icon(self):
-        icon = self.root / "assets" / "icon.png"
+        icon = self.root / "plugin" / ".claude-plugin" / "icon.png"
         for bad in (b"not a png at all, not a png at all", png(256)):
             icon.write_bytes(bad)
-            self.assertFails("assets/icon.png")
+            self.assertFails("icon.png")
         icon.write_bytes(png(512))
-        (self.root / "LICENSE").write_text("Apache License\n")
+        (self.root / "plugin" / "LICENSE").write_text("Apache License\n")
         self.assertFails("LICENSE")
-        (self.root / "LICENSE").write_text("MIT License\n")
+        (self.root / "plugin" / "LICENSE").write_text("MIT License\n")
         self.assertEqual(self.problems(), [])
 
     def test_zero_skills_passes(self):
@@ -81,23 +81,23 @@ class CheckTest(unittest.TestCase):
 
     def test_good_skill_passes(self):
         self.add_skill()
-        write(self.root, "skills/demo/RULES.md", RULES)
+        write(self.root, "plugin/skills/demo/RULES.md", RULES)
         self.assertEqual(self.problems(), [])
 
     def test_plugin_fields(self):
         for key in ("name", "description", "homepage", "version"):
             self.setUp()
-            self.edit_json(".claude-plugin/plugin.json", lambda d, k=key: d.update({k: "x"}))
+            self.edit_json("plugin/.claude-plugin/plugin.json", lambda d, k=key: d.update({k: "x"}))
             self.assertFails("plugin.json")
-        self.edit_json(".claude-plugin/plugin.json", lambda d: d.update(author={"name": "x"}))
+        self.edit_json("plugin/.claude-plugin/plugin.json", lambda d: d.update(author={"name": "x"}))
         self.assertFails("author.name")
 
     def test_plugin_json_unparseable(self):
-        write(self.root, ".claude-plugin/plugin.json", "{")
+        write(self.root, "plugin/.claude-plugin/plugin.json", "{")
         self.assertFails("plugin.json")
 
     def test_non_object_manifest_fails(self):
-        for rel in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", ".mcp.json",
+        for rel in ("plugin/.claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "plugin/.mcp.json",
                     "shared/tools.json"):
             self.setUp()
             write(self.root, rel, "null")
@@ -112,10 +112,10 @@ class CheckTest(unittest.TestCase):
         self.setUp()
         self.edit_json(".claude-plugin/marketplace.json",
                        lambda d: d["plugins"][0].update(source="./other"))
-        self.assertFails("source './'")
+        self.assertFails("source './plugin'")
 
     def test_mcp_url(self):
-        self.edit_json(".mcp.json",
+        self.edit_json("plugin/.mcp.json",
                        lambda d: d["mcpServers"]["landware"].update(url=check.MCP_URL + "/"))
         self.assertFails(".mcp.json")
 
@@ -146,12 +146,12 @@ class CheckTest(unittest.TestCase):
     def test_unknown_tool_token(self):
         self.add_skill(SKILL + "Use landware_made_up.\n")
         self.assertFails("unknown tool landware_made_up")
-        write(self.root, "skills/demo/notes.md", "landware_other_thing\n")
+        write(self.root, "plugin/skills/demo/notes.md", "landware_other_thing\n")
         self.assertFails("notes.md: unknown tool")
 
     def test_rules_copy_must_match(self):
         self.add_skill()
-        write(self.root, "skills/demo/RULES.md", RULES + "extra\n")
+        write(self.root, "plugin/skills/demo/RULES.md", RULES + "extra\n")
         self.assertFails("RULES.md: not identical")
 
     def test_banned_strings(self):
@@ -159,6 +159,12 @@ class CheckTest(unittest.TestCase):
             self.setUp()
             write(self.root, "shared/notes.md", f"see {text}\n")
             self.assertFails("shared/notes.md")
+
+    def test_plugin_holds_no_script(self):
+        write(self.root, "plugin/x.py", "x = 1\n")
+        self.assertFails("no Python")
+        write(self.root, "plugin/y.md", "see assets/icon.png\n")
+        self.assertFails("y.md: plugin must hold no script")
 
     def test_readme_gets_no_exception(self):
         write(self.root, "README.md", "claude plugin marketplace add kyledirse-dev/x\n")

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "landware",
-      "source": "./"
+      "source": "./plugin"
     }
   ]
 }
