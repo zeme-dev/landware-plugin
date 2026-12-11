@@ -20,10 +20,14 @@ BLOCK = {">", ">-", "|", "|-"}
 
 def load(path, problems):
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         problems.append(f"{path.name}: cannot read as JSON ({exc.__class__.__name__})")
         return None
+    if not isinstance(data, dict):
+        problems.append(f"{path.name}: must be a JSON object")
+        return None
+    return data
 
 
 def get(obj, *keys):

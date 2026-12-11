@@ -27,7 +27,7 @@ Read RULES.md in this folder first. Its rules override anything below.
    - No `bbox_nztm` on the parcel (see `geometry_note`): use `site.centroid_nztm` plus or minus 100 m.
    - Error `source_bbox_span` or `raster_layer_sampling_span`: shrink the box once and retry. Any other error: report its `error` and `message` under Not checked.
    - Never raise `max_features` or the box to get more rows.
-4. **Answer.** Use the output below. Show at most 25 rows, nearest the box centre first (the tool's order). State the total returned and how many are not shown. If `partial` or `truncated` is true, or `is_degraded` is true, say so above the table (with `held_back` when present) and list it under Not checked.
+4. **Answer.** Use the output below. Show the first 25 rows in the order returned. State the total returned and how many are not shown. If `partial` or `truncated` is true, or `is_degraded` is true, say so above the table (with `held_back` when present) and list it under Not checked.
    - `ok`: the table.
    - `no_intersection`: `None mapped in the layers checked`. No provenance comes back: take layer and council from the call, and write `date not returned`.
    - `query_failed`: the result's `message`, under Not checked. Never read it as empty.
