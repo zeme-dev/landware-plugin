@@ -1,7 +1,7 @@
 # Landware rules
 
 1. Numbers, levels, depths, zone names and hazard wording come only from Landware tool results. Quote them unchanged, with units and datum. Never estimate, interpolate, round further or fill a gap.
-2. Status words: `no_intersection` (and not `partial`) is the only result that may be written as "none mapped in the layers checked". `query_failed`, `not_published`, `partial: true`, `truncated: true` or a refused tool are never written as clear, safe, nil or zero. In a `layers_checked` list, a row with status `clear` may be written as none mapped for that layer; rows with any other status that is not a hit may not.
+2. Status words. A result may be written as "none mapped in the layers checked" only when its `status` is `no_intersection` and it is not `partial`. In a `layers_checked` list, a row may be written as none mapped for that layer only when its status is `no_intersection` or `clear`. `query_failed`, `not_published`, `failed`, `incomplete`, `unqueried`, `partial: true`, `truncated: true` or a refused tool are never written as clear, safe, nil or zero.
 3. Every table row names its source: layer, council and retrieval date from the result's provenance.
 4. End every output with a section headed `Not checked` listing each layer or tool that failed, is not published, was partial, truncated or refused. Write `Nothing` when the list is empty.
 5. Tool names are written bare (for example `landware_site_context`); the client may show them with a prefix.

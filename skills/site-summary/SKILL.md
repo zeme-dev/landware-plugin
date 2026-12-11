@@ -46,7 +46,7 @@ Each Finding is the tool's own rows and wording, shortened only by leaving rows 
 | Parcel | `site.parcel`: `legal_description`, `appellation`, `parcel_id`, `area_m2` with `area_basis`, `parcel_status`, `titles` |
 | Title | `title.records`: each `kind`, `label` and `attributes`. On `title_check_incomplete`, `title.sources` and their `status` |
 | Zone | `assessment.zoning`: `at_point`, `adjoining`, `items`. Where `plan` is `proposed`, also `operative`; otherwise `proposed` |
-| Overlays | `assessment.designations.items`, `assessment.overlays.items`, `assessment.pc120`, `assessment.ecology_landscape.items`, `assessment.protected_land.items`, `assessment.water_protection.items` where present |
+| Overlays | `assessment.designations.items`, `assessment.overlays.items`, `assessment.pc120`, `assessment.ecology_significant_areas.items`, `assessment.ecology_wetlands.items`, `assessment.ecology_waterbodies.items`, `assessment.ecology_trees.items`, `assessment.ecology_landscape.items`, `assessment.water_protection.items`, `assessment.protected_land.items` where present |
 | Flood | Every row of `readout.rows` and `lot.rows`: `label`, `value`, `sub`. Each flood layer with its event, depth or level and datum, and the lot-wide share (`Lot in flood extent`) |
 | Hazards | `assessment.present`: `name`, `detail` |
 | Ground level | `elevation.elevation_m` with `elevation.datum`, and `elevation.source` |
