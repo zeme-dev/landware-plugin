@@ -16,9 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 DIST = ROOT / "dist"
 # ChatGPT requires the existing private plugin name and a separate version.
-REGISTRATION = "6b1c8bde655481919c604797f7e433c0"
+REGISTRATION = "6b1c9772e4948191b7b93a720d7468d7"
 NAME = f"dev-{REGISTRATION}"
-VERSION = "1.1.1"
+VERSION = "1.1.6"
 APP = {"apps": {"landware": {"id": f"asdk_app_{REGISTRATION}", "required": True}}}
 SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 JUNK = {".DS_Store", "__pycache__"}
