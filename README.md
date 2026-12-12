@@ -13,6 +13,10 @@ claude plugin install landware@landware
 
 Add the plugin from the Claude directory once listed.
 
+## OpenAI
+
+Choose [connector.png](shared/connector.png) when adding the MCP server. Dot uses this icon.
+
 ## Sign in
 
 Claude asks you to sign in with Landware the first time a tool runs.
