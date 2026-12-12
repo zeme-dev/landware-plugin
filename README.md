@@ -1,6 +1,6 @@
-# Landware plugin for Claude
+# Landware plugin
 
-New Zealand property, council and GIS data in Claude, with skills that write site assessments.
+New Zealand property, council and GIS data, with skills that write site assessments.
 
 ## Install
 
@@ -13,13 +13,19 @@ claude plugin install landware@landware
 
 Add the plugin from the Claude directory once listed.
 
+## OpenAI
+
+Choose [connector.png](shared/connector.png) when adding the MCP server. Dot uses this icon.
+
 ## Sign in
 
 Claude asks you to sign in with Landware the first time a tool runs.
 
-## Check
+## Build and check
 
 ```bash
+python3 scripts/build.py  # dist/claude.zip, dist/openai.zip
+python3 scripts/build.py --check
 python3 scripts/check.py
 ```
 
